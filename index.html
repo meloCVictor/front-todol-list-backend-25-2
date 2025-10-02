@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- O doctype define que este documento é um HTML5 -->
+<html lang="pt-BR">
+<!-- A tag html é a raiz do documento. O atributo lang define o idioma. -->
+<head>
+    <!-- A tag head contém metadados e links para recursos externos -->
+    <meta charset="UTF-8">
+    <!-- Define o conjunto de caracteres como UTF-8, que suporta acentos e símbolos -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Garante que a página seja responsiva e se ajuste a diferentes tamanhos de tela -->
+    
+    <title>Meu Kanban de Tarefas</title>
+    <!-- O título que aparece na aba do navegador -->
+    
+    <!-- Link para nosso arquivo de estilos CSS -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <!-- O corpo do documento, onde todo o conteúdo visível fica -->
+
+    <div class="container">
+        <!-- Um contêiner principal para centralizar nosso conteúdo -->
+
+        <header class="header">
+            <h1>Kanban de Tarefas</h1>
+            <p>Construa o Backend para fazer este App funcionar!</p>
+        </header>
+
+        <!-- Seção do formulário para adicionar novas tarefas -->
+        <div class="form-container">
+            <h2>Nova Tarefa</h2>
+            <form id="form-nova-tarefa" class="form-nova-tarefa">
+                <!-- O 'id' aqui é crucial para o JavaScript encontrar este formulário -->
+                <input type="text" id="input-descricao" placeholder="Descrição da tarefa..." required>
+                <!-- 'required' garante que o campo não pode ser enviado vazio -->
+                <button type="submit">Adicionar</button>
+            </form>
+        </div>
+
+        <!-- O painel Kanban que conterá nossas colunas -->
+        <div class="kanban-board">
+
+            <!-- Coluna "A Fazer" -->
+            <!-- O atributo 'data-status' é uma "âncora" para o JavaScript saber qual status esta coluna representa -->
+            <!-- ATUALIZAÇÃO: Adicionada a classe 'column-todo' para estilização específica -->
+            <div class="kanban-column column-todo" data-status="pendente">
+                <h3>A Fazer</h3>
+                <!-- O 'id' aqui é a âncora para o JS inserir os cards de tarefa -->
+                <div class="task-list" id="lista-a-fazer">
+                    <!-- Os cards de tarefa serão inseridos aqui dinamicamente pelo JavaScript -->
+                </div>
+            </div>
+
+            <!-- Coluna "Em Progresso" -->
+            <!-- ATUALIZAÇÃO: Adicionada a classe 'column-doing' para estilização específica -->
+            <div class="kanban-column column-doing" data-status="em progresso">
+                <h3>Em Progresso</h3>
+                <div class="task-list" id="lista-em-progresso">
+                    <!-- Cards inseridos pelo JS -->
+                </div>
+            </div>
+
+            <!-- Coluna "Concluído" -->
+            <!-- ATUALIZAÇÃO: Adicionada a classe 'column-done' para estilização específica -->
+            <div class="kanban-column column-done" data-status="concluído">
+                <h3>Concluído</h3>
+                <div class="task-list" id="lista-concluido">
+                    <!-- Cards inseridos pelo JS -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Link para nosso arquivo de lógica JavaScript -->
+    <!-- É uma boa prática colocar scripts no final do body para que a página carregue mais rápido -->
+    <script src="./js/script.js"></script>
+</body>
+</html>
+
